@@ -63,4 +63,23 @@ gh0stutils/
 │   └── lib/
 │       ├── my_printf.s
 │       ├── string_equal.c
-│       └──
+│       └── show_version.c
+├── obj/
+└── bin/
+```
+
+## Cleaning build files
+
+```bash
+make clean
+```
+
+## Development status
+
+This project is under active development and is intended for educational purposes. It is not a production-ready replacement for GNU coreutils.
+
+The current implementation uses custom functions and direct Linux system calls for output while still relying on the default C runtime startup.
+
+## Author
+
+[0xgh0stbyte](https://github.com/0xgh0stbyte)
