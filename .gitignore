@@ -1,0 +1,14 @@
+# Build artifacts
+bin/
+obj/
+*.o
+*.out
+
+# Core dumps
+core
+core.*
+
+# Editor temporary files
+*.swp
+*.swo
+*~
