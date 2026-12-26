@@ -19,18 +19,33 @@ static int handle_options(int argc, char **argv){
 }
 
 int main(int argc, char **argv){
+    
+    int i = 1;
+    bool newline = true;
+
+    // Handling --version and --help
     if(handle_options(argc, argv)){
         return 0;
     }
+
     
-    for(int i = 1; i < argc; i++){
+    // Handling -n do not output trailing newline
+    if(argc > 1 && string_equal(argv[1], "-n")){
+        i = 2;
+        newline = false;
+    }
+    
+    for(;i < argc; i++){
         my_printf(argv[i]);
 
         if(i != argc - 1){
             my_printf(" ");
         }
     }
-
-    my_printf("\n");
-    return 0;
+    
+    // If newline is set which is enabled by default
+    if(newline){
+        my_printf("\n");
+        return 0;
+    }
 }

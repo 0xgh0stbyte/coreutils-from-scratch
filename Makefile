@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -g -O0
+CFLAGS = -std=c23 -Wall -Wextra -g -O0
 
 PROGRAMS = $(patsubst src/%.c,bin/%,$(wildcard src/*.c))
 
