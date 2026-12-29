@@ -20,22 +20,26 @@ static int handle_options(int argc, char **argv){
 
 int main(int argc, char **argv){
     
-    int i = 1;
-    bool newline = true;
+    int arg_index = 1;
+    bool print_newline = true;
+    bool interpret_escapes = false;
+
 
     // Handling --version and --help
     if(handle_options(argc, argv)){
         return 0;
     }
 
+    // Handling arguments with -
+    while(arg_index < argc && argv[arg_index][0]){
+        
+        int char_index = 1;
     
-    // Handling -n do not output trailing newline
-    if(argc > 1 && string_equal(argv[1], "-n")){
-        i = 2;
-        newline = false;
+        /** gotta implement inner loop 
+         and option processing **/
     }
     
-    for(;i < argc; i++){
+    for(;arg_index < argc; arg_index++){
         my_printf(argv[i]);
 
         if(i != argc - 1){
@@ -44,7 +48,7 @@ int main(int argc, char **argv){
     }
     
     // If newline is set which is enabled by default
-    if(newline){
+    if(print_newline){
         my_printf("\n");
         return 0;
     }
