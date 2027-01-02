@@ -20,7 +20,6 @@ static int handle_options(int argc, char **argv){
 
 int main(int argc, char **argv){
     
-    int arg_index = 1;
     bool print_newline = true;
     bool interpret_escapes = false;
 
@@ -30,26 +29,70 @@ int main(int argc, char **argv){
         return 0;
     }
 
-    // Handling arguments with -
-    while(arg_index < argc && argv[arg_index][0]){
-        
-        int char_index = 1;
-    
-        /** gotta implement inner loop 
-         and option processing **/
-    }
-    
-    for(;arg_index < argc; arg_index++){
-        my_printf(argv[i]);
 
-        if(i != argc - 1){
+    //Skip program name
+    argc--;
+    argv++;
+
+    // Handling arguments 
+    while(argc > 0 && argv[0][0] == '-'){
+        const char *option = argv[0] + 1; 
+        
+        if(option[0] == '\0'){
+            break;
+        }
+
+        bool temp_newline = print_newline;
+        bool temp_escapes = interpret_escapes;
+        bool valid_option = true;
+    
+        // inner loop and option processing
+        for(unsigned long char_index = 0; option[char_index] != '\0'; char_index++){
+            switch(option[char_index]){ 
+                // newline 
+                case 'n':
+                    temp_newline = false; 
+                    break;
+                
+                // enable backslash escapes 
+                case 'e':
+                    temp_escapes = true;
+                    break;
+                
+                // disable backslash escapes 
+                case 'E':
+                    temp_escapes = false;
+                    break; 
+                
+                // invalid inputs 
+                default:
+                    valid_option = false;
+                    break;
+            }
+        }
+
+        /** to do 1 Reject invalid option
+         *  to do 2 Commit temporary settings 
+         *  to do 3 Advance to the next argument
+         * **/
+    }
+        // Print remaining arguments
+    while(argc > 0){
+
+        my_printf(argv[0]);
+
+        argc--;
+        argv++;
+
+        if(argc > 0){
             my_printf(" ");
         }
     }
-    
-    // If newline is set which is enabled by default
+
     if(print_newline){
         my_printf("\n");
-        return 0;
     }
+
+    return 0; 
+    
 }
